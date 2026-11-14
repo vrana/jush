@@ -1,9 +1,9 @@
 jush.tr.htm = { php: jush.php, tag_css: /(<)(style)\b/i, tag_js: /(<)(script)\b/i, htm_com: /<!--/, tag: /(<)(\/?[-\w]+)/, ent: /&/ };
 jush.tr.htm_com = { php: jush.php, _1: /-->/ };
 jush.tr.ent = { php: jush.php, _1: /[;\s]/ };
-jush.tr.tag = { php: jush.php, att_css: /(\s*)(style)(\s*=\s*|$)/i, att_js: /(\s*)(on[-\w]+)(\s*=\s*|$)/i, att_http: /(\s*)(http-equiv)(\s*=\s*|$)/i, att: /(\s*)([-\w]+)()/, _1: />/ };
-jush.tr.tag_css = { php: jush.php, att: /(\s*)([-\w]+)()/, css: />/ };
-jush.tr.tag_js = { php: jush.php, att: /(\s*)([-\w]+)()/, js: />/ };
+jush.tr.tag = { php: jush.php, att_css: /(\s*)(style)(\s*=\s*|$)/i, att_js: /(\s*)(on[-\w]+)(\s*=\s*|$)/i, att_http: /(\s*)(http-equiv)(\s*=\s*|$)/i, att: /(\s*)([^\s"'<>/=]+)()/, _1: />/ }; // frameworks use e.g. @click, :value, #slot, [prop], (event), *ngIf; < starts PHP
+jush.tr.tag_css = { php: jush.php, att: jush.tr.tag.att, css: />/ };
+jush.tr.tag_js = { php: jush.php, att: jush.tr.tag.att, js: />/ };
 jush.tr.att = { php: jush.php, att_quo: /\s*=\s*"/, att_apo: /\s*=\s*'/, att_val: /\s*=\s*/, _1: /()/ };
 jush.tr.att_css = { php: jush.php, att_quo: /"/, att_apo: /'/, att_val: /\s*/ };
 jush.tr.att_js = { php: jush.php, att_quo: /"/, att_apo: /'/, att_val: /\s*/ };
