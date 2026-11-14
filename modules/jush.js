@@ -193,7 +193,7 @@ var jush = {
 
 	create_link: function (link, s, attrs) {
 		return '<a'
-			+ (this.create_links && link ? ' href="' + link + '" class="jush-help"' : '')
+			+ (this.create_links && link ? ' href="' + this.htmlspecialchars_quo(link) + '" class="jush-help"' : '')
 			+ (typeof this.create_links == 'string' ? ' ' + this.create_links.replace(/^\s+/, '') : '')
 			+ (attrs || '')
 			+ '>' + s + '</a>'
@@ -238,8 +238,9 @@ var jush = {
 								;
 							}
 						}
+						const name = jush.html_entity_decode(arguments[i]); // s is escaped already
 						let link = (/^https?:/.test(key) || !key ? key : url[0].replace(/\$key/g, key));
-						link = (slug ? link.replace(/\$1/g, slug(arguments[i], key, url)) : link.replace(/\$1/g, arguments[i]).replace(/\\/g, '-'));
+						link = (slug ? link.replace(/\$1/g, () => slug(name, key, url)) : link.replace(/\$1/g, () => name).replace(/\\/g, '-'));
 						let title = '';
 						if (jush.api[state]) {
 							title = jush.api[state][(state == 'js' ? arguments[i] : arguments[i].toLowerCase())];
@@ -466,8 +467,8 @@ var jush = {
 						s = (m[1] ? '<span class="jush-op">' + this.htmlspecialchars(escape ? escape(m[1]) : m[1]) + '</span>' : '');
 						s += this.create_link(
 							(/^https?:/.test(k_link) ? k_link : this.urls[key].replace(/\$key/, k_link))
-								.replace(/\$val/, (/^https?:/.test(k_link) ? link.toLowerCase() : link))
-								.replace(/\$tag/, this.last_tag),
+								.replace(/\$val/, () => encodeURIComponent(/^https?:/.test(k_link) ? link.toLowerCase() : link))
+								.replace(/\$tag/, () => encodeURIComponent(this.last_tag)),
 							this.htmlspecialchars(escape ? escape(m[2]) : m[2])); //! use jush.api
 						s += (m[3] ? '<span class="jush-op">' + this.htmlspecialchars(escape ? escape(m[3]) : m[3]) + '</span>' : '');
 					}

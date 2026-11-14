@@ -1,6 +1,7 @@
 JUSH 3.3.0:
 Nest an HTML tag starting at the beginning of a token properly, e.g. <mark>
 Mark a line, e.g. with an error: jush.mark_line()
+Escape the quotes and ampersands in the links, e.g. a status variable name supplied by the server
 HTML: Highlight the attribute names used by frameworks, e.g. @click, :value or #slot
 PHP: Link true and false to the boolean type
 PHP: Highlight attributes like #[\ReturnTypeWillChange] instead of treating them as comments
