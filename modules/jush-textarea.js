@@ -453,6 +453,13 @@ jush.textarea = (function () {
 		}
 		pre = document.createElement('pre');
 		pre.contentEditable = true;
+		pre.setAttribute('role', 'textbox'); // announced as a multi-line text field
+		pre.setAttribute('aria-multiline', 'true');
+		for (const attr of ['aria-label', 'aria-labelledby']) {
+			if (el.hasAttribute(attr)) {
+				pre.setAttribute(attr, el.getAttribute(attr));
+			}
+		}
 		pre.className = el.className + ' jush';
 		pre.style.width = el.clientWidth + 'px';
 		pre.style.height = el.clientHeight + 'px';
